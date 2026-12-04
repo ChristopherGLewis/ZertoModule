@@ -1213,7 +1213,7 @@ Add-ZertoVPG -ZertoToken $ztoken -Priority Low -Verbose `
 				<maml:description>
 					<maml:para />
 				</maml:description>
-				<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+				<command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
 			</command:parameter>
 			<command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named">
 				<maml:name>HostRootPassword</maml:name>
@@ -1293,9 +1293,9 @@ Add-ZertoVPG -ZertoToken $ztoken -Priority Low -Verbose `
 				<maml:description>
 					<maml:para />
 				</maml:description>
-				<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+				<command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
 			</command:parameter>
-			<command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named">
+			<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named">
 				<maml:name>UseVCenterPublicKey</maml:name>
 				<maml:description>
 					<maml:para />
@@ -1408,9 +1408,9 @@ Add-ZertoVPG -ZertoToken $ztoken -Priority Low -Verbose `
 			<maml:description>
 				<maml:para />
 			</maml:description>
-			<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
+			<command:parameterValue required="true" variableLength="false">Int32</command:parameterValue>
 			<dev:type>
-				<maml:name>String</maml:name>
+				<maml:name>Int32</maml:name>
 				<maml:uri/>
 			</dev:type>
 			<dev:defaultValue></dev:defaultValue>
@@ -1451,7 +1451,7 @@ Add-ZertoVPG -ZertoToken $ztoken -Priority Low -Verbose `
 			</dev:type>
 			<dev:defaultValue></dev:defaultValue>
 		</command:parameter>
-		<command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named">
+		<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named">
 			<maml:name>UseVCenterPublicKey</maml:name>
 			<maml:description>
 				<maml:para />
@@ -24691,7 +24691,7 @@ Version                    : 5.0.0</maml:para>
 				</maml:description>
 				<command:parameterValue required="true" variableLength="false">String</command:parameterValue>
 			</command:parameter>
-			<command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named">
+			<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named">
 				<maml:name>UseVCenterPublicKey</maml:name>
 				<maml:description>
 					<maml:para />
@@ -24811,7 +24811,7 @@ Version                    : 5.0.0</maml:para>
 			</dev:type>
 			<dev:defaultValue></dev:defaultValue>
 		</command:parameter>
-		<command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="named">
+		<command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named">
 			<maml:name>UseVCenterPublicKey</maml:name>
 			<maml:description>
 				<maml:para />

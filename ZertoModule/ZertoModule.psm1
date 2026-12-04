@@ -4048,7 +4048,7 @@
 
     # .ExternalHelp ZertoModule.psm1-help.xml
     Function Add-ZertoVRA {
-        [CmdletBinding()]
+        [CmdletBinding(DefaultParameterSetName="PublicKey")]
         param(
             [Parameter(Mandatory=$false, HelpMessage = 'Zerto Server or ENV:\ZertoServer')] [string] $ZertoServer = ( Get-EnvZertoServer )  ,
             [Parameter(Mandatory=$false, HelpMessage = 'Zerto Server URL Port')] [string] $ZertoPort = ( Get-EnvZertoPort ),
@@ -4057,9 +4057,9 @@
             [Parameter(Mandatory=$False, HelpMessage = 'Zerto VRA Group Name (optional)')] [string] $VRAGroupName,
             [Parameter(Mandatory=$true, HelpMessage = 'Zerto Host Name')] [string] $HostName,
             [Parameter(Mandatory=$true, HelpMessage = 'Zerto Network Name')] [string] $NetworkName,
-            [Parameter(Mandatory=$false, HelpMessage = 'Memory in GB for new VRA (1-16, defaults to 16)')] [string] $MemoryInGB = 16,
+            [Parameter(Mandatory=$false, HelpMessage = 'Memory in GB for new VRA (1-16, defaults to 16)')] [int] $MemoryInGB = 16,
             [Parameter(Mandatory=$true, ParameterSetName="Password", HelpMessage = 'Zerto Host Root Password')] [string] $HostRootPassword,
-            [Parameter(Mandatory=$true, ParameterSetName="PublicKey", HelpMessage = 'Use vCenter PublicKey instead of Password')] [bool] $UseVCenterPublicKey = $true,
+            [Parameter(Mandatory=$false, ParameterSetName="PublicKey", HelpMessage = 'Use vCenter PublicKey instead of Password')] [bool] $UseVCenterPublicKey = $true,
             [Parameter(Mandatory=$true, HelpMessage = 'VRA IP Configuration')] [VRAIPAddressConfig] $VRAIPConfiguration
 
             ,[Parameter(Mandatory=$false, HelpMessage = 'Dump Json without posting for debug')] [switch] $DumpJson   
@@ -4072,7 +4072,7 @@
         }
 
         #Validate
-        if ($UseVCenterPublicKey -and $HostRootPassword) {
+        if ($PSBoundParameters.ContainsKey('UseVCenterPublicKey') -and $HostRootPassword) {
             throw "Cannot specify both HostRootPassword and Use vCenter Public Key"
         }
         if ($MemoryInGB -lt 1 -or $MemoryInGB -gt 16) {
@@ -4091,7 +4091,7 @@
 
         #Validate IDs
         if ([string]::IsNullOrEmpty($DatastoreID)  ) { throw "Could not find Datastore ID for $DatastoreName " }
-        if ([string]::IsNullOrEmpty($HostID)  ) { throw "Could not find Datastore ID for $DatastoreName " }
+        if ([string]::IsNullOrEmpty($HostID)  ) { throw "Could not find Host ID for $HostName " }
         if ([string]::IsNullOrEmpty($NetworkID)  ) { throw "Could not find  Network ID for $NetworkName " }
 
         $FullURL = $baseURL + "vras"  
@@ -4121,7 +4121,7 @@
         #Convert VPG Hash to JSON - Remember DEPTH!!!
         $BodyJson = $BodyHash | ConvertTo-Json -Depth 20
 
-        Write-Verbose $NewVRAJson
+        Write-Verbose $BodyJson
 
         if ($DumpJson ) {
             #Display JSON, and exit
@@ -4139,7 +4139,7 @@
 
     # .ExternalHelp ZertoModule.psm1-help.xml
     Function Update-ZertoVRA {
-        [CmdletBinding()]
+        [CmdletBinding(DefaultParameterSetName="PublicKey")]
         param(
             [Parameter(Mandatory=$false, HelpMessage = 'Zerto Server or ENV:\ZertoServer')] [string] $ZertoServer = ( Get-EnvZertoServer )  ,
             [Parameter(Mandatory=$false, HelpMessage = 'Zerto Server URL Port')] [string] $ZertoPort = ( Get-EnvZertoPort ),
@@ -4147,7 +4147,7 @@
             [Parameter(Mandatory=$true, HelpMessage = 'Zerto VRA Identifier')] [string] $ZertoVraIdentifier,
             [Parameter(Mandatory=$False, HelpMessage = 'Zerto VRA Group Name (optional)')] [string] $VRAGroupName,
             [Parameter(Mandatory=$true, ParameterSetName="Password", HelpMessage = 'Zerto Host Root Password')] [string] $HostRootPassword,
-            [Parameter(Mandatory=$true, ParameterSetName="PublicKey", HelpMessage = 'Use vCenter PublicKey instead of Password')] [bool] $UseVCenterPublicKey = $true,
+            [Parameter(Mandatory=$false, ParameterSetName="PublicKey", HelpMessage = 'Use vCenter PublicKey instead of Password')] [bool] $UseVCenterPublicKey = $true,
             [Parameter(Mandatory=$true, HelpMessage = 'VRA IP Configuration')] [VRAIPAddressConfig] $VRAIPConfiguration
             ,[Parameter(Mandatory=$false, HelpMessage = 'Dump Json without posting for debug')] [switch] $DumpJson   
         )
@@ -4159,7 +4159,7 @@
         }
 
         #Validate
-        if ($UseVCenterPublicKey -and $HostRootPassword) {
+        if ($PSBoundParameters.ContainsKey('UseVCenterPublicKey') -and $HostRootPassword) {
             throw "Cannot specify both HostRootPassword and Use vCenter Public Key"
         }
 
